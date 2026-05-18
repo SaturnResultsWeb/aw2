@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alderney Week 2026 — Under The Spotlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #F7C425;
+    --ocean: #1A6FA8;
+    --ocean-deep: #0D3D5C;
+    --coral: #E8553A;
+    --sand: #F5EDD6;
+    --grass: #2E7D4F;
+    --white: #FDFAF3;
+    --dark: #1A1208;
+    --mid: #5A4A2A;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Fraunces', serif;
+    --font-ui: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--dark);
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--ocean-deep);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    border-bottom: 3px solid var(--sun);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--sun);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-logo span { color: var(--white); font-style: italic; }
+  .nav-links {
+    display: flex; gap: 4px; align-items: center;
+    list-style: none;
+  }
+  .nav-links li a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .nav-links li a:hover, .nav-links li a.active {
+    color: var(--sun);
+    background: rgba(247,196,37,0.12);
+  }
+  .nav-cta {
+    background: var(--sun) !important;
+    color: var(--dark) !important;
+    border-radius: 6px !important;
+  }
+  .nav-cta:hover { background: #ffd44d !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ===== PAGES ===== */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== HOME PAGE ===== */
+  .hero {
+    min-height: calc(100vh - 64px);
+    background: var(--ocean-deep);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(26,111,168,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(247,196,37,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,85,58,0.1) 0%, transparent 50%);
+  }
+  /* Decorative waves */
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+  }
+  /* Stars/confetti */
+  .confetti-piece {
+    position: absolute;
+    width: 8px; height: 8px;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+  }
+  .hero-inner { position: relative; z-index: 2; padding: 40px 20px; max-width: 900px; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--sun);
+    color: var(--dark);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 8vw, 7.5rem);
+    color: var(--white);
+    line-height: 0.95;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    color: var(--sun);
+    font-style: italic;
+    display: block;
+  }
+  .hero-theme {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+    color: rgba(253,250,243,0.75);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+  .hero-dates {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .hero-date-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+  }
+  .hero-date-pill strong { color: var(--sun); }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sun);
+    color: var(--dark);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #ffd44d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(247,196,37,0.4); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 36px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .scroll-hint-arrow { width: 2px; height: 40px; background: rgba(255,255,255,0.2); position: relative; overflow: hidden; border-radius: 2px; }
+  .scroll-hint-arrow::after {
+    content: '';
+    position: absolute; top: -40px; left: 0; right: 0; height: 40px;
+    background: var(--sun);
+    animation: scrollDown 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollDown { 0% { top: -40px; } 100% { top: 40px; } }
+
+  /* ===== HIGHLIGHTS STRIP ===== */
+  .highlights {
+    background: var(--sun);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .highlights-track {
+    display: flex; gap: 0;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .highlight-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0 40px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dark);
+  }
+  .highlight-item .dot { width: 6px; height: 6px; background: var(--coral); border-radius: 50%; flex-shrink: 0; }
+
+  /* ===== SECTION STYLES ===== */
+  section { padding: 80px 40px; }
+  .section-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--coral); }
+  .section-lead {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 600px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ===== WHAT IS IT ===== */
+  .what-is-it { background: var(--white); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+  .stat-box {
+    background: var(--sand);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border-left: 4px solid var(--sun);
+  }
+  .stat-box .num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--ocean-deep);
+    line-height: 1;
+  }
+  .stat-box .label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+  .island-illustration {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .island-svg-wrap {
+    width: 100%; max-width: 440px;
+    background: linear-gradient(135deg, #e8f4f8 0%, #c8e8f0 50%, #a0d4e8 100%);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .island-svg-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 80%, rgba(26,111,168,0.2) 0%, transparent 60%);
+  }
+
+  /* ===== EVENTS PAGE ===== */
+  .events-hero {
+    background: var(--ocean-deep);
+    padding: 80px 40px 60px;
+    text-align: center;
+  }
+  .events-hero .section-eyebrow { color: var(--sun); }
+  .events-hero .section-title { color: var(--white); }
+  .events-hero .section-lead { color: rgba(255,255,255,0.7); margin: 0 auto; }
+
+  .days-nav {
+    background: var(--white);
+    border-bottom: 2px solid var(--sand);
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+    padding: 0 40px;
+    overflow-x: auto;
+  }
+  .days-nav-inner {
+    display: flex; gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .day-tab {
+    padding: 18px 24px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mid);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .day-tab:hover { color: var(--ocean); }
+  .day-tab.active { color: var(--ocean); border-bottom-color: var(--sun); }
+
+  .events-content { padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-header {
+    display: flex; align-items: baseline; gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--sand);
+  }
+  .day-name {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--dark);
+  }
+  .day-date {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--mid);
+  }
+
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .event-card {
+    background: var(--white);
+    border: 2px solid var(--sand);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .event-card.tag-family::before { background: var(--grass); }
+  .event-card.tag-music::before { background: var(--coral); }
+  .event-card.tag-sport::before { background: var(--ocean); }
+  .event-card.tag-parade::before { background: var(--sun); }
+  .event-card.tag-evening::before { background: var(--ocean-deep); }
+  .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); border-color: transparent; }
+  .event-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 40px;
+    margin-bottom: 12px;
+  }
+  .tag-family { background: rgba(46,125,79,0.12); color: var(--grass); }
+  .tag-music { background: rgba(232,85,58,0.12); color: var(--coral); }
+  .tag-sport { background: rgba(26,111,168,0.12); color: var(--ocean); }
+  .tag-parade { background: rgba(247,196,37,0.2); color: #8a6800; }
+  .tag-evening { background: rgba(13,61,92,0.1); color: var(--ocean-deep); }
+  .tag-charity { background: rgba(180,100,180,0.12); color: #7a3a7a; }
+  .event-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .event-time {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ocean);
+    margin-bottom: 8px;
+  }
+  .event-desc {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+  .event-emoji { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+
+  /* ===== VISIT PAGE ===== */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .info-card {
+    background: var(--sand);
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+  }
+  .info-icon {
+    width: 52px; height: 52px;
+    background: var(--ocean-deep);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  .info-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .info-card p, .info-card ul {
+    font-size: 0.92rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+  .info-card ul { padding-left: 20px; }
+  .info-card ul li { margin-bottom: 4px; }
+  .info-card a { color: var(--ocean); text-decoration: none; font-weight: 600; }
+
+  /* ===== SPONSOR PAGE ===== */
+  .sponsor-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .tier-card {
+    border-radius: 20px;
+    padding: 40px 36px;
+    position: relative;
+  }
+  .tier-card.gold { background: var(--sun); }
+  .tier-card.silver { background: #e8e8e8; }
+  .tier-card.bronze { background: #f0e0d0; }
+  .tier-badge {
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 12px; opacity: 0.6;
+  }
+  .tier-name {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 900; margin-bottom: 4px;
+  }
+  .tier-price {
+    font-size: 0.9rem; font-weight: 600; color: var(--mid); margin-bottom: 24px;
+  }
+  .tier-perks { list-style: none; }
+  .tier-perks li {
+    padding: 8px 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    font-size: 0.9rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tier-perks li::before { content: '✓'; color: var(--ocean-deep); font-weight: 800; }
+
+  /* ===== HISTORY PAGE ===== */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 12px; top: 0; bottom: 0;
+    width: 2px; background: var(--sand);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -34px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--sun);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--sun);
+  }
+  .timeline-year {
+    font-family: var(--font-ui);
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ocean); margin-bottom: 6px;
+  }
+  .timeline-event {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 6px;
+  }
+  .timeline-detail { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+
+  /* ===== TEAM PAGE ===== */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .team-card {
+    background: var(--sand);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.25s;
+  }
+  .team-card:hover { transform: translateY(-4px); }
+  .team-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--ocean-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 16px;
+  }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 4px;
+  }
+  .team-role {
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ocean); margin-bottom: 12px;
+  }
+  .team-bio { font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+
+  /* ===== NEWS PAGE ===== */
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+  .news-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--white);
+    border: 2px solid var(--sand);
+    transition: all 0.25s;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .news-card-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .news-card-body { padding: 28px; }
+  .news-date {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ocean); margin-bottom: 8px;
+  }
+  .news-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.25;
+  }
+  .news-excerpt { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+
+  /* ===== MISS ALDERNEY ===== */
+  .miss-hero {
+    background: linear-gradient(135deg, var(--ocean-deep) 0%, #1a3a6a 100%);
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .miss-hero .section-title { color: var(--white); }
+  .miss-hero .section-lead { color: rgba(255,255,255,0.75); margin: 0 auto; }
+  .miss-timeline { max-width: 700px; margin: 0 auto; }
+  .miss-event-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    border-left: 4px solid var(--sun);
+  }
+  .miss-event-icon { font-size: 2rem; flex-shrink: 0; }
+  .miss-event-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;
+  }
+  .miss-event-detail { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+
+  /* ===== CONTACT / FOOTER ===== */
+  .contact-section {
+    background: var(--ocean-deep);
+    padding: 80px 40px;
+    color: var(--white);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; max-width: 1200px; margin: 0 auto;
+  }
+  .contact-section .section-eyebrow { color: var(--sun); }
+  .contact-section .section-title { color: var(--white); }
+  .contact-section .section-lead { color: rgba(255,255,255,0.7); }
+  .social-links { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .social-link {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .social-link:hover { background: var(--sun); color: var(--dark); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--sun);
+    background: rgba(255,255,255,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--ocean-deep); }
+  .form-success {
+    display: none;
+    background: rgba(46,125,79,0.2);
+    border: 1px solid var(--grass);
+    color: var(--white);
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  footer {
+    background: var(--dark);
+    padding: 40px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--sun);
+    margin-bottom: 16px;
+  }
+  .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sun); }
+  .footer-charity {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 16px 24px;
+    display: inline-block;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  .footer-charity strong { color: rgba(255,255,255,0.8); }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--ocean-deep);
+      padding: 20px;
+      gap: 4px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    section { padding: 60px 20px; }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .days-nav { padding: 0 20px; }
+    .events-content { padding: 40px 20px; }
+    .events-hero { padding: 60px 20px 40px; }
+    .miss-hero { padding: 60px 20px; }
+    .contact-section { padding: 60px 20px; }
+    footer { padding: 40px 20px; }
+    nav { padding: 0 20px; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Wave decoration */
+  .wave-divider {
+    overflow: hidden;
+    line-height: 0;
+  }
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Alderney<span> Week</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('events')" id="nav-events">Events</a></li>
+    <li><a onclick="showPage('visit')" id="nav-visit">Visit</a></li>
+    <li><a onclick="showPage('miss')" id="nav-miss">Miss Alderney</a></li>
+    <li><a onclick="showPage('history')" id="nav-history">History</a></li>
+    <li><a onclick="showPage('team')" id="nav-team">Our Team</a></li>
+    <li><a onclick="showPage('news')" id="nav-news">News</a></li>
+    <li><a onclick="showPage('sponsor')" id="nav-sponsor">Sponsor</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <!-- floating confetti -->
+    <div class="confetti-piece" style="left:10%;top:90%;background:#F7C425;border-radius:50%;animation-duration:8s;animation-delay:0s;"></div>
+    <div class="confetti-piece" style="left:20%;top:95%;background:#E8553A;width:6px;height:12px;border-radius:2px;animation-duration:10s;animation-delay:1s;"></div>
+    <div class="confetti-piece" style="left:35%;top:88%;background:#2E7D4F;animation-duration:7s;animation-delay:2s;border-radius:2px;"></div>
+    <div class="confetti-piece" style="left:55%;top:92%;background:#F7C425;animation-duration:9s;animation-delay:0.5s;"></div>
+    <div class="confetti-piece" style="left:70%;top:85%;background:#E8553A;border-radius:50%;animation-duration:11s;animation-delay:3s;"></div>
+    <div class="confetti-piece" style="left:82%;top:93%;background:#1A6FA8;animation-duration:8.5s;animation-delay:1.5s;border-radius:2px;width:6px;height:10px;"></div>
+    <div class="confetti-piece" style="left:90%;top:89%;background:#2E7D4F;border-radius:50%;animation-duration:9.5s;animation-delay:4s;"></div>
+    <div class="confetti-piece" style="left:45%;top:91%;background:#F7C425;border-radius:2px;width:10px;height:6px;animation-duration:12s;animation-delay:2.5s;"></div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow">🎉 The Channel Islands' Biggest Festival</div>
+      <h1>Alderney<em>Week</em></h1>
+      <p class="hero-theme">"Under The Spotlight" — 2026</p>
+      <div class="hero-dates">
+        <div class="hero-date-pill"><strong>2–8 August 2026</strong></div>
+        <div class="hero-date-pill">🌊 Alderney, Channel Islands</div>
+        <div class="hero-date-pill">70+ Events</div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('events')">See All Events</button>
+        <button class="btn-secondary" onclick="showPage('visit')">Plan Your Visit</button>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-hint-arrow"></div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="highlights">
+    <div class="highlights-track">
+      <span class="highlight-item"><span class="dot"></span> Cavalcade Parade</span>
+      <span class="highlight-item"><span class="dot"></span> Raft Race</span>
+      <span class="highlight-item"><span class="dot"></span> Colour Explosion</span>
+      <span class="highlight-item"><span class="dot"></span> Birdman Competition</span>
+      <span class="highlight-item"><span class="dot"></span> Torchlight Procession</span>
+      <span class="highlight-item"><span class="dot"></span> Live Music</span>
+      <span class="highlight-item"><span class="dot"></span> Fireworks Finale</span>
+      <span class="highlight-item"><span class="dot"></span> Miss Alderney</span>
+      <span class="highlight-item"><span class="dot"></span> Sandcastle Competition</span>
+      <span class="highlight-item"><span class="dot"></span> Rock Trust Concert</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="highlight-item"><span class="dot"></span> Cavalcade Parade</span>
+      <span class="highlight-item"><span class="dot"></span> Raft Race</span>
+      <span class="highlight-item"><span class="dot"></span> Colour Explosion</span>
+      <span class="highlight-item"><span class="dot"></span> Birdman Competition</span>
+      <span class="highlight-item"><span class="dot"></span> Torchlight Procession</span>
+      <span class="highlight-item"><span class="dot"></span> Live Music</span>
+      <span class="highlight-item"><span class="dot"></span> Fireworks Finale</span>
+      <span class="highlight-item"><span class="dot"></span> Miss Alderney</span>
+      <span class="highlight-item"><span class="dot"></span> Sandcastle Competition</span>
+      <span class="highlight-item"><span class="dot"></span> Rock Trust Concert</span>
+    </div>
+  </div>
+
+  <!-- What is it -->
+  <section class="what-is-it">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <p class="section-eyebrow">About The Festival</p>
+          <h2 class="section-title">One week.<em>All heart.</em></h2>
+          <p class="section-lead">Every August, the tiny island of Alderney transforms into the Channel Islands' biggest carnival. Over 70 events — from wild raft races to torchlit processions — fill a whole week with laughter, music, and pure island spirit. Run entirely by volunteers since 1908.</p>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="num">70+</div><div class="label">Events</div></div>
+            <div class="stat-box"><div class="num">118</div><div class="label">Years of History</div></div>
+            <div class="stat-box"><div class="num">2,000</div><div class="label">Island Residents</div></div>
+            <div class="stat-box"><div class="num">100%</div><div class="label">Volunteer Powered</div></div>
+          </div>
+        </div>
+        <div class="island-illustration">
+          <div class="island-svg-wrap">
+            <svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sky -->
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#87CEEB"/>
+                  <stop offset="100%" stop-color="#c8e8f0"/>
+                </linearGradient>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1A6FA8"/>
+                  <stop offset="100%" stop-color="#0D3D5C"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="260" fill="url(#skyGrad)"/>
+              <!-- Sun -->
+              <circle cx="300" cy="55" r="36" fill="#F7C425" opacity="0.8"/>
+              <line x1="300" y1="8" x2="300" y2="1" stroke="#F7C425" stroke-width="3" stroke-linecap="round"/>
+              <line x1="300" y1="102" x2="300" y2="109" stroke="#F7C425" stroke-width="3" stroke-linecap="round"/>
+              <line x1="253" y1="55" x2="246" y2="55" stroke="#F7C425" stroke-width="3" stroke-linecap="round"/>
+              <line x1="347" y1="55" x2="354" y2="55" stroke="#F7C425" stroke-width="3" stroke-linecap="round"/>
+              <line x1="267" y1="22" x2="262" y2="17" stroke="#F7C425" stroke-width="3" stroke-linecap="round"/>
+              <line x1="333" y1="22" x2="338" y2="17" stroke="#F7C425" stroke-width="3" stroke-linecap="round"/>
+              <!-- Clouds -->
+              <ellipse cx="80" cy="40" rx="40" ry="16" fill="white" opacity="0.7"/>
+              <ellipse cx="100" cy="35" rx="28" ry="14" fill="white" opacity="0.7"/>
+              <ellipse cx="60" cy="38" rx="22" ry="12" fill="white" opacity="0.7"/>
+              <ellipse cx="200" cy="60" rx="30" ry="12" fill="white" opacity="0.5"/>
+              <!-- Sea -->
+              <rect x="0" y="180" width="360" height="80" fill="url(#seaGrad)"/>
+              <!-- Wave -->
+              <path d="M0 185 Q45 178 90 185 Q135 192 180 185 Q225 178 270 185 Q315 192 360 185 L360 260 L0 260Z" fill="#1A6FA8" opacity="0.6"/>
+              <!-- Island body -->
+              <path d="M40 180 Q60 140 100 135 Q140 128 170 130 Q210 125 240 132 Q280 130 310 145 Q340 158 340 175 Q340 182 300 182 L60 182 Z" fill="#2E7D4F"/>
+              <path d="M50 180 Q70 155 100 148 Q130 142 160 143 Q200 138 230 145 Q265 140 295 155 Q318 165 320 175 L50 180Z" fill="#3a9a62"/>
+              <!-- Beach strip -->
+              <path d="M45 178 Q80 172 120 173 Q170 171 220 172 Q270 171 315 174 L315 183 L45 183Z" fill="#F5C874"/>
+              <!-- Fort-like structure -->
+              <rect x="155" y="118" width="50" height="30" fill="#8B7355" rx="3"/>
+              <rect x="150" y="110" width="60" height="12" fill="#9B8365" rx="2"/>
+              <!-- Battlements -->
+              <rect x="150" y="103" width="10" height="8" fill="#9B8365" rx="1"/>
+              <rect x="165" y="103" width="10" height="8" fill="#9B8365" rx="1"/>
+              <rect x="180" y="103" width="10" height="8" fill="#9B8365" rx="1"/>
+              <rect x="195" y="103" width="10" height="8" fill="#9B8365" rx="1"/>
+              <!-- Flag -->
+              <line x1="180" y1="65" x2="180" y2="103" stroke="#5a4a2a" stroke-width="2"/>
+              <polygon points="180,65 200,72 180,80" fill="#E8553A"/>
+              <!-- Trees -->
+              <polygon points="100,148 110,118 120,148" fill="#1a5c35"/>
+              <polygon points="97,135 110,108 123,135" fill="#2E7D4F"/>
+              <polygon points="230,145 242,115 254,145" fill="#1a5c35"/>
+              <polygon points="227,132 242,102 257,132" fill="#2E7D4F"/>
+              <!-- Lighthouse -->
+              <rect x="70" y="142" width="12" height="28" fill="white" rx="2"/>
+              <polygon points="66,142 82,142 76,132" fill="#E8553A"/>
+              <circle cx="76" cy="132" r="4" fill="#F7C425"/>
+              <!-- Boat -->
+              <ellipse cx="50" cy="193" rx="25" ry="8" fill="white"/>
+              <line x1="50" y1="186" x2="50" y2="165" stroke="#5a4a2a" stroke-width="1.5"/>
+              <polygon points="50,165 68,174 50,183" fill="#E8553A" opacity="0.8"/>
+              <!-- Label -->
+              <text x="180" y="250" text-anchor="middle" font-family="Georgia" font-size="11" fill="rgba(255,255,255,0.6)" font-style="italic">Alderney, Channel Islands</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Events -->
+  <section style="background: var(--sand); padding: 80px 40px;">
+    <div class="container">
+      <p class="section-eyebrow">Unmissable Events</p>
+      <h2 class="section-title">The Highlights</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:48px;">
+        
+        <div style="background:var(--white);border-radius:20px;padding:32px;transition:transform 0.25s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='none'">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🎠</div>
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:8px;">Cavalcade Parade</h3>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Monday's grand parade down Victoria Street — floats, fancy dress and the whole island turning out in celebration.</p>
+          <div style="margin-top:14px;font-size:0.75rem;font-weight:700;color:var(--ocean);letter-spacing:0.08em;text-transform:uppercase;">Monday · 2 Aug</div>
+        </div>
+
+        <div style="background:var(--white);border-radius:20px;padding:32px;transition:transform 0.25s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='none'">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🚣</div>
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:8px;">Raft Race</h3>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Build a raft and race across Braye Beach. The RNLI stands by — mostly to watch competitors get very, very wet.</p>
+          <div style="margin-top:14px;font-size:0.75rem;font-weight:700;color:var(--ocean);letter-spacing:0.08em;text-transform:uppercase;">Wednesday · 4 Aug</div>
+        </div>
+
+        <div style="background:var(--white);border-radius:20px;padding:32px;transition:transform 0.25s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='none'">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🪂</div>
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:8px;">Birdman Competition</h3>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Brave competitors launch off Douglas Quay in homemade flying contraptions. The crowd is guaranteed a good laugh.</p>
+          <div style="margin-top:14px;font-size:0.75rem;font-weight:700;color:var(--ocean);letter-spacing:0.08em;text-transform:uppercase;">Thursday · 5 Aug</div>
+        </div>
+
+        <div style="background:var(--white);border-radius:20px;padding:32px;transition:transform 0.25s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='none'">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🎇</div>
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:8px;">Torchlight Procession</h3>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Saturday night's magical finale — a centuries-old tradition of torches, fireworks, and community spirit to close the week.</p>
+          <div style="margin-top:14px;font-size:0.75rem;font-weight:700;color:var(--ocean);letter-spacing:0.08em;text-transform:uppercase;">Saturday · 8 Aug</div>
+        </div>
+
+        <div style="background:var(--white);border-radius:20px;padding:32px;transition:transform 0.25s;cursor:default;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='none'">
+          <div style="font-size:2.5rem;margin-bottom:16px;">🌈</div>
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:8px;">Colour Explosion</h3>
+          <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">A child-friendly explosion of colour powder, music, and energy. Get messy, have fun, and create vibrant memories!</p>
+          <div style="margin-top:14px;font-size:0.75rem;font-weight:700;color:var(--ocean);letter-spacing:0.08em;text-transform:uppercase;">Tuesday · 3 Aug</div>
+        </div>
+
+        <div style="background:var(--ocean-deep);border-radius:20px;padding:32px;transition:transform 0.25s;cursor:pointer;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='none'" onclick="showPage('events')">
+          <div style="font-size:2.5rem;margin-bottom:16px;">📅</div>
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:8px;color:var(--white);">See All 70+ Events</h3>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.6;">From concerts and competitions to family fun — explore the full programme.</p>
+          <div style="margin-top:20px;display:inline-flex;align-items:center;gap:8px;color:var(--sun);font-size:0.85rem;font-weight:700;">View Full Schedule →</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section style="background: var(--coral); padding: 80px 40px; text-align: center;">
+    <div class="container">
+      <h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--white);margin-bottom:16px;line-height:1.05;">2nd–8th August 2026</h2>
+      <p style="font-family:var(--font-body);font-style:italic;font-size:1.2rem;color:rgba(255,255,255,0.85);margin-bottom:36px;">Don't miss the Channel Islands' biggest party</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showPage('visit')">Plan Your Visit</button>
+        <button style="background:transparent;color:var(--white);padding:15px 36px;border-radius:50px;font-weight:600;font-size:0.95rem;cursor:pointer;border:2px solid rgba(255,255,255,0.6);transition:all 0.25s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='transparent'" onclick="showPage('sponsor')">Become a Sponsor</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+
+<!-- ==================== EVENTS ==================== -->
+<div id="page-events" class="page">
+  <div class="events-hero">
+    <div class="container">
+      <p class="section-eyebrow">2–8 August 2026</p>
+      <h1 class="section-title">Events Programme</h1>
+      <p class="section-lead">Over 70 events across the whole week — most are free to attend. Something for everyone, every single day.</p>
+    </div>
+  </div>
+
+  <div class="days-nav">
+    <div class="days-nav-inner">
+      <div class="day-tab active" onclick="showDay('sun')">Sun 2</div>
+      <div class="day-tab" onclick="showDay('mon')">Mon 3</div>
+      <div class="day-tab" onclick="showDay('tue')">Tue 4</div>
+      <div class="day-tab" onclick="showDay('wed')">Wed 5</div>
+      <div class="day-tab" onclick="showDay('thu')">Thu 6</div>
+      <div class="day-tab" onclick="showDay('fri')">Fri 7</div>
+      <div class="day-tab" onclick="showDay('sat')">Sat 8</div>
+    </div>
+  </div>
+
+  <div class="events-content">
+
+    <!-- SUNDAY -->
+    <div class="day-panel active" id="day-sun">
+      <div class="day-header">
+        <div class="day-name">Sunday</div>
+        <div class="day-date">2nd August — Opening Day</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-family">
+          <span class="event-emoji">🎪</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Opening of Alderney Week</div>
+          <div class="event-time">All Day</div>
+          <div class="event-desc">The island comes alive! The funfair and stalls open, welcoming visitors and residents to kick off a week of celebrations.</div>
+        </div>
+        <div class="event-card tag-music">
+          <span class="event-emoji">🎵</span>
+          <span class="event-tag tag-music">Music</span>
+          <div class="event-title">Opening Night Live Music</div>
+          <div class="event-time">8:00pm onwards</div>
+          <div class="event-desc">Set the tone for the week with live music at The Butes. Local and visiting bands get the party started.</div>
+        </div>
+        <div class="event-card tag-sport">
+          <span class="event-emoji">⛵</span>
+          <span class="event-tag tag-sport">Sport</span>
+          <div class="event-title">International Sailing Rally Arrivals</div>
+          <div class="event-time">Throughout the day</div>
+          <div class="event-desc">Yachts from across the Channel Islands and beyond begin arriving at Braye Harbour for the International Sailing Rally.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONDAY (Cavalcade Day) -->
+    <div class="day-panel" id="day-mon">
+      <div class="day-header">
+        <div class="day-name">Monday</div>
+        <div class="day-date">3rd August — Cavalcade Day</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-parade">
+          <span class="event-emoji">🎠</span>
+          <span class="event-tag tag-parade">Parade</span>
+          <div class="event-title">The Grand Cavalcade</div>
+          <div class="event-time">11:00am</div>
+          <div class="event-desc">The highlight of Cavalcade Day — floats parade down Victoria Street to The Butes, with food stalls, games, and family activities following.</div>
+        </div>
+        <div class="event-card tag-family">
+          <span class="event-emoji">👑</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Miss Alderney Crowning</div>
+          <div class="event-time">During Cavalcade</div>
+          <div class="event-desc">Miss Alderney and her Maid of Honour take pride of place on the Cavalcade float, having been crowned at the Easter party.</div>
+        </div>
+        <div class="event-card tag-family">
+          <span class="event-emoji">🏖️</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">The Butes Festival Ground</div>
+          <div class="event-time">All afternoon</div>
+          <div class="event-desc">Food stalls, games, live entertainment, and family activities spread across The Butes following the parade.</div>
+        </div>
+        <div class="event-card tag-music">
+          <span class="event-emoji">🎸</span>
+          <span class="event-tag tag-music">Music</span>
+          <div class="event-title">Evening Concert at The Butes</div>
+          <div class="event-time">7:00pm</div>
+          <div class="event-desc">Live bands take to the stage at The Butes for an evening of entertainment to wrap up Cavalcade Day.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUESDAY -->
+    <div class="day-panel" id="day-tue">
+      <div class="day-header">
+        <div class="day-name">Tuesday</div>
+        <div class="day-date">4th August</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-family">
+          <span class="event-emoji">🌈</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Colour Explosion</div>
+          <div class="event-time">2:00pm</div>
+          <div class="event-desc">A child-friendly explosion of colour powder, music, and energy. Get messy, have fun, and create the most vibrant memories!</div>
+        </div>
+        <div class="event-card tag-family">
+          <span class="event-emoji">🏰</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Sandcastle Competition</div>
+          <div class="event-time">10:00am — Braye Beach</div>
+          <div class="event-desc">Bring your buckets and spades and let your imagination run wild on Braye Beach. Judged by category and age group.</div>
+        </div>
+        <div class="event-card tag-charity">
+          <span class="event-emoji">🎶</span>
+          <span class="event-tag tag-charity">Charity</span>
+          <div class="event-title">Alderney Rock Trust Concert</div>
+          <div class="event-time">Evening</div>
+          <div class="event-desc">Rock out for a good cause! Live music raising funds for island charities including Alderney Cancer Relief.</div>
+        </div>
+        <div class="event-card tag-evening">
+          <span class="event-emoji">🎭</span>
+          <span class="event-tag tag-evening">Evening</span>
+          <div class="event-title">Theatre Group Showcase</div>
+          <div class="event-time">7:30pm</div>
+          <div class="event-desc">An evening of entertainment and performances featuring some of Alderney's most talented local artists from the Alderney Theatre Group.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEDNESDAY -->
+    <div class="day-panel" id="day-wed">
+      <div class="day-header">
+        <div class="day-name">Wednesday</div>
+        <div class="day-date">5th August</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-sport">
+          <span class="event-emoji">🚣</span>
+          <span class="event-tag tag-sport">Sport</span>
+          <div class="event-title">Raft Race</div>
+          <div class="event-time">2:00pm — Braye Beach</div>
+          <div class="event-desc">Build a raft and race across Braye Beach — but beware! The RNLI lifeboat crew will be on hand to ensure you get very, very wet!</div>
+        </div>
+        <div class="event-card tag-family">
+          <span class="event-emoji">🎯</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Sports Day Competitions</div>
+          <div class="event-time">All day</div>
+          <div class="event-desc">Traditional sports day events and competitions for all ages — a friendly but spirited bit of island rivalry.</div>
+        </div>
+        <div class="event-card tag-music">
+          <span class="event-emoji">🎤</span>
+          <span class="event-tag tag-music">Music</span>
+          <div class="event-title">Stars in Their Eyes</div>
+          <div class="event-time">7:30pm</div>
+          <div class="event-desc">Alderney's own take on the classic show — islanders transform into their favourite performers for a night of spectacular entertainment.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THURSDAY -->
+    <div class="day-panel" id="day-thu">
+      <div class="day-header">
+        <div class="day-name">Thursday</div>
+        <div class="day-date">6th August</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-sport">
+          <span class="event-emoji">🪂</span>
+          <span class="event-tag tag-sport">Sport</span>
+          <div class="event-title">Birdman Competition</div>
+          <div class="event-time">2:00pm — Douglas Quay</div>
+          <div class="event-desc">Brave (or foolhardy) competitors launch themselves off Douglas Quay in homemade flying contraptions. Whether you soar or splash, the crowd is guaranteed a good laugh.</div>
+        </div>
+        <div class="event-card tag-family">
+          <span class="event-emoji">🎠</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Children's Entertainment</div>
+          <div class="event-time">2:00pm — 4:00pm</div>
+          <div class="event-desc">Fun and games, kids disco, fancy dress competition and plenty of prizes for Alderney children from babies to age 11 at The Butes Centre.</div>
+        </div>
+        <div class="event-card tag-evening">
+          <span class="event-emoji">🌙</span>
+          <span class="event-tag tag-evening">Evening</span>
+          <div class="event-title">Evening Entertainment</div>
+          <div class="event-time">8:00pm</div>
+          <div class="event-desc">Live music and entertainment continue into the evening at various venues around the island.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIDAY -->
+    <div class="day-panel" id="day-fri">
+      <div class="day-header">
+        <div class="day-name">Friday</div>
+        <div class="day-date">7th August</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-sport">
+          <span class="event-emoji">🏎️</span>
+          <span class="event-tag tag-sport">Sport</span>
+          <div class="event-title">Motor Sprint</div>
+          <div class="event-time">From 9:00am</div>
+          <div class="event-desc">One of Alderney Week's most popular spectator events — drivers race against the clock on the island's roads. Noise, speed, and island drama!</div>
+        </div>
+        <div class="event-card tag-family">
+          <span class="event-emoji">🎪</span>
+          <span class="event-tag tag-family">Family</span>
+          <div class="event-title">Family Fun Day</div>
+          <div class="event-time">All day — The Butes</div>
+          <div class="event-desc">A full day of family activities, stalls, games, and entertainment at The Butes. The funfair runs through the afternoon.</div>
+        </div>
+        <div class="event-card tag-music">
+          <span class="event-emoji">🎵</span>
+          <span class="event-tag tag-music">Music</span>
+          <div class="event-title">Penultimate Night Concert</div>
+          <div class="event-time">8:00pm</div>
+          <div class="event-desc">The penultimate night of Alderney Week — live music and entertainment building anticipation for the grand finale.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SATURDAY (Finale) -->
+    <div class="day-panel" id="day-sat">
+      <div class="day-header">
+        <div class="day-name">Saturday</div>
+        <div class="day-date">8th August — Grand Finale</div>
+      </div>
+      <div class="events-grid">
+        <div class="event-card tag-sport">
+          <span class="event-emoji">⛵</span>
+          <span class="event-tag tag-sport">Sport</span>
+          <div class="event-title">Sailing Rally — Guernsey Race</div>
+          <div class="event-time">From morning</div>
+          <div class="event-desc">The Guernsey Yacht Club Pursuit Race arrives into Alderney — yachts pour into Braye Harbour for the International Sailing Rally finale.</div>
+        </div>
+        <div class="event-card tag-parade">
+          <span class="event-emoji">🔥</span>
+          <span class="event-tag tag-parade">Procession</span>
+          <div class="event-title">Torchlight Procession</div>
+          <div class="event-time">9:00pm</div>
+          <div class="event-desc">The unmissable finale — a centuries-old island tradition of torchlit procession through the streets, rooted in the ancient Les Brandons festival.</div>
+        </div>
+        <div class="event-card tag-music">
+          <span class="event-emoji">🎇</span>
+          <span class="event-tag tag-music">Fireworks</span>
+          <div class="event-title">Fireworks Finale</div>
+          <div class="event-time">After the Procession</div>
+          <div class="event-desc">A spectacular fireworks display lights up the Alderney sky, closing the week in unforgettable style above Braye Harbour.</div>
+        </div>
+        <div class="event-card tag-music">
+          <span class="event-emoji">🎸</span>
+          <span class="event-tag tag-music">Music</span>
+          <div class="event-title">Live Music at The Butes</div>
+          <div class="event-time">After fireworks</div>
+          <div class="event-desc">The party doesn't stop — live music continues at The Butes following the fireworks to close out an unforgettable week.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /events-content -->
+</div><!-- /events -->
+
+
+<!-- ==================== VISIT ==================== -->
+<div id="page-visit" class="page">
+  <section style="background:var(--ocean-deep);padding:80px 40px 60px;text-align:center;">
+    <div class="container">
+      <p class="section-eyebrow" style="color:var(--sun);">Plan Your Trip</p>
+      <h1 class="section-title" style="color:var(--white);">Getting to <em style="color:var(--sun);">Alderney</em></h1>
+      <p class="section-lead" style="color:rgba(255,255,255,0.7);margin:0 auto;">Everything you need to know to make it to the Channel Islands' most fun week of the year.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">✈️</div>
+          <h3>By Air</h3>
+          <p>Fly with <strong>Aurigny Airlines</strong> from Guernsey or Southampton. Charter flights are available for groups. Alderney Airport is compact and welcoming — you'll be in the island spirit from the moment you land.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⛴️</div>
+          <h3>By Ferry</h3>
+          <p>Travel from Guernsey to Alderney by ferry — a scenic journey with great views. Check schedules in advance and book early as sailings fill up during Alderney Week.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⚓</div>
+          <h3>By Private Boat</h3>
+          <p>Sail to Alderney and moor in <strong>Braye Harbour</strong>, one of the Channel Islands' best natural harbours. Note that availability may vary during the busy festival week.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🏨</div>
+          <h3>Accommodation</h3>
+          <ul>
+            <li><strong>Hotels & B&Bs</strong> — Book as early as possible, they fill fast!</li>
+            <li><strong>Camping & Glamping</strong> — Bespoke glamping packages available</li>
+            <li><strong>Holiday Rentals</strong> — Check Bell & Co Estate Agents or Airbnb</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🗺️</div>
+          <h3>Getting Around</h3>
+          <p>Alderney is small enough to walk or cycle almost everywhere. Taxis are available and the island has a few car hire options. The main town of <strong>St Anne</strong> is the hub of all activity during Alderney Week.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🎟️</div>
+          <h3>Tickets & Events</h3>
+          <p>Most Alderney Week events are <strong>free to attend</strong>. Some special activities and evening events may require tickets — keep an eye on the programme and social media for updates as the week approaches.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🙋</div>
+          <h3>Volunteering</h3>
+          <p>Alderney Week is run entirely by volunteers and extra help is always welcome! You can assist with event setup, stewarding, or even join the organising committee. Get in touch to find out more.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">ℹ️</div>
+          <h3>Useful Links</h3>
+          <ul>
+            <li><a href="https://www.aurigny.com" target="_blank">Aurigny Airlines</a></li>
+            <li><a href="https://www.visitalderney.com" target="_blank">Visit Alderney</a></li>
+            <li><a href="https://www.visitguernsey.com" target="_blank">Visit Guernsey</a></li>
+          </ul>
+          <p style="margin-top:12px;">The official programme will be available closer to the event. Follow us on social media for updates!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visitor tips -->
+  <section style="background:var(--sun);padding:60px 40px;">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:36px;">Insider Tips 💡</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+        <div style="background:rgba(0,0,0,0.08);border-radius:16px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">📅</div>
+          <strong style="font-size:0.9rem;">Arrive early, stay late</strong>
+          <p style="font-size:0.85rem;margin-top:6px;line-height:1.6;">Many visitors arrive a week before and stay after — Alderney is beautiful and there's plenty to enjoy beyond the events.</p>
+        </div>
+        <div style="background:rgba(0,0,0,0.08);border-radius:16px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">🏠</div>
+          <strong style="font-size:0.9rem;">Book accommodation now</strong>
+          <p style="font-size:0.85rem;margin-top:6px;line-height:1.6;">Seriously — accommodation sells out fast for Alderney Week. Don't wait until June to book.</p>
+        </div>
+        <div style="background:rgba(0,0,0,0.08);border-radius:16px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">☀️</div>
+          <strong style="font-size:0.9rem;">Pack for all weather</strong>
+          <p style="font-size:0.85rem;margin-top:6px;line-height:1.6;">August in the Channel Islands is usually glorious, but pack a layer just in case. The outdoor events go ahead regardless!</p>
+        </div>
+        <div style="background:rgba(0,0,0,0.08);border-radius:16px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">💧</div>
+          <strong style="font-size:0.9rem;">Raft Race: wear clothes you don't mind ruining</strong>
+          <p style="font-size:0.85rem;margin-top:6px;line-height:1.6;">You will get wet. The RNLI will make sure of it. This is not a drill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /visit -->
+
+
+<!-- ==================== MISS ALDERNEY ==================== -->
+<div id="page-miss" class="page">
+  <div class="miss-hero">
+    <div class="container">
+      <p class="section-eyebrow" style="color:var(--sun);">The Crown</p>
+      <h1 class="section-title">Miss Alderney</h1>
+      <p class="section-lead">A beloved tradition at the heart of Alderney Week — Miss Alderney represents the island with warmth, spirit, and community pride.</p>
+    </div>
+  </div>
+
+  <section style="background:var(--white);">
+    <div class="container" style="max-width:900px;">
+      <div class="two-col" style="gap:60px;margin-bottom:60px;">
+        <div>
+          <p class="section-eyebrow">About The Title</p>
+          <h2 class="section-title">Island <em>Ambassador</em></h2>
+          <p class="section-lead">Miss Alderney is elected each Easter Saturday and represents the island throughout Alderney Week — from leading the Cavalcade to closing the Torchlight Procession.</p>
+          <p style="font-size:0.95rem;color:var(--mid);line-height:1.7;margin-top:16px;">The tradition is warmly inclusive — a celebration of the spirit and character of Alderney's community. Miss Alderney and her Maid of Honour join the festivities at every major event throughout the week.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,var(--ocean-deep) 0%,#1a3a6a 100%);border-radius:24px;padding:40px;text-align:center;color:var(--white);">
+          <div style="font-size:4rem;margin-bottom:16px;">👑</div>
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-bottom:8px;">Miss Alderney 2026</h3>
+          <p style="font-size:0.9rem;color:rgba(255,255,255,0.65);line-height:1.6;">Crowned at the Easter Saturday party — watch this space for the announcement of Miss Alderney and her Maid of Honour for 2026.</p>
+          <div style="margin-top:20px;background:var(--sun);color:var(--dark);display:inline-block;padding:8px 20px;border-radius:40px;font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">Announcement Coming Soon</div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:28px;">Key Events</h3>
+      <div class="miss-timeline">
+        <div class="miss-event-card">
+          <div class="miss-event-icon">🐣</div>
+          <div>
+            <div class="miss-event-title">Easter Saturday Party — Miss Alderney Election</div>
+            <div class="miss-event-detail">The evening event where Miss Alderney and her Maid of Honour are crowned. Open to young women of Alderney, it's a party to remember with live band and fantastic prizes.</div>
+          </div>
+        </div>
+        <div class="miss-event-card">
+          <div class="miss-event-icon">🎠</div>
+          <div>
+            <div class="miss-event-title">Cavalcade Day — The Parade</div>
+            <div class="miss-event-detail">Miss Alderney and her Maid of Honour lead the Cavalcade Parade on the first Monday of Alderney Week, waving to the crowds from their decorated float.</div>
+          </div>
+        </div>
+        <div class="miss-event-card">
+          <div class="miss-event-icon">🎀</div>
+          <div>
+            <div class="miss-event-title">Little Miss & Master Alderney</div>
+            <div class="miss-event-detail">The children's companion event — Alderney children aged 7–11 can compete for the title of Little Miss and Master Alderney, joining the float in the Cavalcade.</div>
+          </div>
+        </div>
+        <div class="miss-event-card">
+          <div class="miss-event-icon">🔥</div>
+          <div>
+            <div class="miss-event-title">Torchlight Procession Finale</div>
+            <div class="miss-event-detail">Miss Alderney closes out the week at the magical Saturday night Torchlight Procession — the emotional and spectacular end to Alderney Week.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /miss -->
+
+
+<!-- ==================== HISTORY ==================== -->
+<div id="page-history" class="page">
+  <section style="background:var(--ocean-deep);padding:80px 40px 60px;text-align:center;">
+    <div class="container">
+      <p class="section-eyebrow" style="color:var(--sun);">Since 1908</p>
+      <h1 class="section-title" style="color:var(--white);">A Festival <em style="color:var(--sun);">Through The Ages</em></h1>
+      <p class="section-lead" style="color:rgba(255,255,255,0.7);margin:0 auto;">Over a century of community, celebration, and island spirit. From ancient bonfires to modern fireworks — Alderney has always known how to party.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--white);">
+    <div class="container" style="max-width:800px;">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Pre-1700s</div>
+          <div class="timeline-event">Les Brandons — Ancient Origins</div>
+          <div class="timeline-detail">A pagan fertility rite called Les Brandons was celebrated at Clonque, involving dancing, feasting, and a torchlight procession — the ancestor of today's Torchlight finale.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Early 1800s</div>
+          <div class="timeline-event">Horse Races & Regattas</div>
+          <div class="timeline-detail">Horse races on Braye Sands and boat races between the Governor's and Garrison teams established a tradition of competitive island celebration.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1851</div>
+          <div class="timeline-event">Louisa Lane Clarke's Guidebook</div>
+          <div class="timeline-detail">The island's customs were documented, mentioning revived horse races on Longy Common and the growing tradition of competitive community events.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1908</div>
+          <div class="timeline-event">The First Alderney Week</div>
+          <div class="timeline-detail">The first recorded Alderney Week was organised by Major B.E. Ward, 12–18 July 1908, featuring sports, concerts, a torchlight tattoo, and fireworks.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Throughout 20th Century</div>
+          <div class="timeline-event">Annual Tradition Established</div>
+          <div class="timeline-detail">Alderney Week grew to include the cavalcade, funfair, sports, competitions, concerts, and fireworks. The Torchlight Procession revived the ancient Les Brandons tradition as its centrepiece.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1940–1945</div>
+          <div class="timeline-event">The War Years — Evacuation</div>
+          <div class="timeline-detail">During World War 2, Alderney was evacuated and occupied by German forces. Alderney Week was suspended — but the island's spirit could not be extinguished.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Post-War</div>
+          <div class="timeline-event">Return & Revival</div>
+          <div class="timeline-detail">Following the Liberation of the Channel Islands in 1945, Alderneys began returning home. Alderney Week resumed, stronger than ever, as a symbol of island resilience.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2020–2021</div>
+          <div class="timeline-event">Covid Cancellation</div>
+          <div class="timeline-detail">For only the second time in history — the first since 1948 — Alderney Week was cancelled due to the global pandemic. A reminder of how precious this annual tradition truly is.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-event">The Great Return</div>
+          <div class="timeline-detail">Alderney Week returned triumphantly with a new volunteer team at the helm. The 73rd Alderney Week was declared an outstanding success, themed as a tribute to the late, great Ray Parkin BEM.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <div class="timeline-event">"Under The Spotlight" — 2nd–8th August</div>
+          <div class="timeline-detail">The latest chapter in over a century of celebration. 2026 sees Alderney Week step into the spotlight, welcoming visitors from across the world to the Channel Islands' greatest party.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /history -->
+
+
+<!-- ==================== TEAM ==================== -->
+<div id="page-team" class="page">
+  <section style="background:var(--ocean-deep);padding:80px 40px 60px;text-align:center;">
+    <div class="container">
+      <p class="section-eyebrow" style="color:var(--sun);">The People Behind The Party</p>
+      <h1 class="section-title" style="color:var(--white);">Meet <em style="color:var(--sun);">The Team</em></h1>
+      <p class="section-lead" style="color:rgba(255,255,255,0.7);margin:0 auto;">Alderney Week is 100% volunteer-run — these remarkable people give their time, passion, and energy to create the island's most magical week every year.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👩</div>
+          <div class="team-name">Vicky</div>
+          <div class="team-role">Committee Member</div>
+          <div class="team-bio">Brings warmth and energy to everything she does. Whether raising funds or getting stuck in at Stars in Their Eyes, Vicky is the heart of the team. A proud mum of two children and two grandchildren.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👷</div>
+          <div class="team-name">Wayne</div>
+          <div class="team-role">Technical Lead</div>
+          <div class="team-bio">A qualified plumbing and heating engineer who brings technical skill and community spirit. A former Alderney Lifeboat crew member, Wayne was awarded a letter of thanks from the RNLI in 2002 for a rescue at Fort Clonque.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👸</div>
+          <div class="team-name">Claire</div>
+          <div class="team-role">Committee Member</div>
+          <div class="team-bio">Crowned Miss Alderney in 1998, Claire has been part of the core organising team since 2022, bringing deep knowledge of what makes Alderney Week so special.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🎓</div>
+          <div class="team-name">Caitlin</div>
+          <div class="team-role">Events & Community</div>
+          <div class="team-bio">A learning support assistant at St Annes School and a Stars in Their Eyes performer. Caitlin contributes to education, local events, and charities with boundless energy. Mum to Max and Imogen.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍⚕️</div>
+          <div class="team-name">Kimberley</div>
+          <div class="team-role">Committee Member</div>
+          <div class="team-bio">Sister to Vicky and a proud mum to Nyla, Kimberley works as an HCA at the local hospital. Crowned Maid of Honour in 2006, she has been an integral part of the committee since 2022.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🚒</div>
+          <div class="team-name">James</div>
+          <div class="team-role">Logistics & Events</div>
+          <div class="team-bio">Works for the States of Alderney and has proudly served as a member of the Alderney Fire Brigade for over 30 years. When he's not working, you'll find him walking with his dog Remus or on his motorbike.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🏥</div>
+          <div class="team-name">Tracey</div>
+          <div class="team-role">Committee Member</div>
+          <div class="team-bio">Born and raised on Alderney, Tracey works at the Mignot Memorial Hospital and brings warmth and care to everything she does. A proud mum of two grown-up children, she loves walking Alderney's cliff paths.</div>
+        </div>
+        <div class="team-card" style="background:var(--ocean-deep);color:var(--white);">
+          <div class="team-avatar" style="background:rgba(255,255,255,0.1);">🙋</div>
+          <div class="team-name" style="color:var(--white);">Could Be You!</div>
+          <div class="team-role" style="color:var(--sun);">Volunteer</div>
+          <div class="team-bio" style="color:rgba(255,255,255,0.7);">Alderney Week always needs more volunteers! Help with event setup, stewarding, or join the team. Get in touch to find out how you can be part of the magic.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /team -->
+
+
+<!-- ==================== NEWS ==================== -->
+<div id="page-news" class="page">
+  <section style="background:var(--ocean-deep);padding:80px 40px 60px;text-align:center;">
+    <div class="container">
+      <p class="section-eyebrow" style="color:var(--sun);">Latest Updates</p>
+      <h1 class="section-title" style="color:var(--white);">News & <em style="color:var(--sun);">Announcements</em></h1>
+      <p class="section-lead" style="color:rgba(255,255,255,0.7);margin:0 auto;">Stay up to date with everything Alderney Week 2026. Follow us on social media for the very latest.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#1A6FA8,#0D3D5C);">🎪</div>
+          <div class="news-card-body">
+            <div class="news-date">May 2026</div>
+            <div class="news-title">Alderney Week 2026 — "Under The Spotlight" Theme Revealed</div>
+            <div class="news-excerpt">The 2026 theme has been announced: "Under The Spotlight" — celebrating the island and its community in all its glory. More event details to follow as August approaches.</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#E8553A,#c44428);">🏆</div>
+          <div class="news-card-body">
+            <div class="news-date">April 2026</div>
+            <div class="news-title">Miss Alderney 2026 Crowned at Easter Party</div>
+            <div class="news-excerpt">The Easter Saturday Miss Alderney party took place with great fanfare. The new Miss Alderney and her Maid of Honour were crowned — announcement coming soon!</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#2E7D4F,#1a5c35);">🎟️</div>
+          <div class="news-card-body">
+            <div class="news-date">March 2026</div>
+            <div class="news-title">Dates Confirmed: 2nd–8th August 2026</div>
+            <div class="news-excerpt">The dates for Alderney Week 2026 are confirmed. Starting Sunday 2nd August with Opening Day and finishing with the Torchlight Procession on Saturday 8th August.</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#F7C425,#d4a010);">💰</div>
+          <div class="news-card-body">
+            <div class="news-date">February 2026</div>
+            <div class="news-title">Sponsorship Packages Now Available</div>
+            <div class="news-excerpt">Sponsorship packages for Alderney Week 2026 are now available. Align your brand with the Channel Islands' biggest community festival. Get in touch with the team today.</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#5a4a8a,#3a2a6a);">🎭</div>
+          <div class="news-card-body">
+            <div class="news-date">January 2026</div>
+            <div class="news-title">Programme Planning Underway</div>
+            <div class="news-excerpt">The Alderney Week volunteer committee has met and is hard at work planning the 2026 programme. Over 70 events are being lined up — watch this space for announcements.</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-card-img" style="background:linear-gradient(135deg,#1a6fa8,#0d3d5c);">📸</div>
+          <div class="news-card-body">
+            <div class="news-date">August 2024</div>
+            <div class="news-title">Alderney Week 2024 — A Resounding Success</div>
+            <div class="news-excerpt">Alderney Week 2024 wrapped up to universal acclaim. The official programme sold out, the sun shone, and hundreds of visitors enjoyed an unforgettable week on the island. See the photos on our Flickr page.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:48px;padding:40px;background:var(--sand);border-radius:20px;">
+        <div style="font-size:2rem;margin-bottom:12px;">📱</div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:10px;">Follow Us for Live Updates</h3>
+        <p style="font-size:0.95rem;color:var(--mid);margin-bottom:24px;">The official programme will be available on this website closer to the event. Follow us on social media for real-time updates.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://www.facebook.com/alderneyweek" target="_blank" class="social-link" style="background:var(--ocean-deep);color:var(--white);">📘 Facebook</a>
+          <a href="#" class="social-link" style="background:var(--ocean-deep);color:var(--white);">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /news -->
+
+
+<!-- ==================== SPONSOR ==================== -->
+<div id="page-sponsor" class="page">
+  <section style="background:var(--ocean-deep);padding:80px 40px 60px;text-align:center;">
+    <div class="container">
+      <p class="section-eyebrow" style="color:var(--sun);">Partner With Us</p>
+      <h1 class="section-title" style="color:var(--white);">Sponsor <em style="color:var(--sun);">Alderney Week</em></h1>
+      <p class="section-lead" style="color:rgba(255,255,255,0.7);margin:0 auto;">Create strong brand connections by aligning with the Channel Islands' most beloved community festival. Over 70 events, thousands of visitors, and a passionate island community.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--white);">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:60px;">
+        <p class="section-eyebrow">Sponsorship Packages</p>
+        <h2 class="section-title">Choose Your <em>Partnership</em></h2>
+        <p class="section-lead" style="margin:0 auto;">Establish connections with our audience through tailored packages. All sponsorships directly support a registered charity (Guernsey Charity No. 335) run entirely by volunteers.</p>
+      </div>
+
+      <div class="sponsor-tiers">
+        <div class="tier-card gold">
+          <div class="tier-badge">🥇 Premier</div>
+          <div class="tier-name">Gold</div>
+          <div class="tier-price">Premium Package</div>
+          <ul class="tier-perks">
+            <li>Logo on all printed materials</li>
+            <li>Stage banner placement at The Butes</li>
+            <li>Named event sponsorship</li>
+            <li>Social media feature posts</li>
+            <li>Website homepage placement</li>
+            <li>VIP hospitality</li>
+          </ul>
+        </div>
+        <div class="tier-card silver">
+          <div class="tier-badge">🥈 Supporting</div>
+          <div class="tier-name">Silver</div>
+          <div class="tier-price">Mid-Tier Package</div>
+          <ul class="tier-perks">
+            <li>Logo on selected materials</li>
+            <li>Social media mention</li>
+            <li>Website sponsor listing</li>
+            <li>Banner placement at event</li>
+            <li>Programme advertisement</li>
+          </ul>
+        </div>
+        <div class="tier-card bronze">
+          <div class="tier-badge">🥉 Community</div>
+          <div class="tier-name">Bronze</div>
+          <div class="tier-price">Community Package</div>
+          <ul class="tier-perks">
+            <li>Website sponsor listing</li>
+            <li>Social media thank-you post</li>
+            <li>Programme acknowledgement</li>
+            <li>Community goodwill</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background:var(--sand);border-radius:20px;padding:48px;margin-top:48px;text-align:center;">
+        <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:12px;">Custom Packages Available</h3>
+        <p style="color:var(--mid);font-size:0.95rem;max-width:560px;margin:0 auto 28px;line-height:1.7;">We work with sponsors to tailor packages around specific events, audiences, or marketing goals. Get in touch and let's talk about how we can make this work for you.</p>
+        <button class="btn-primary" onclick="showPage('contact')">Get In Touch</button>
+      </div>
+
+      <div style="margin-top:48px;">
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:24px;">Frequently Asked Questions</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+          <div style="background:var(--white);border:2px solid var(--sand);border-radius:16px;padding:24px;">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">Who attends Alderney Week?</strong>
+            <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Thousands of visitors travel from Guernsey, UK, and further afield to join the island's 2,000 residents for a week of celebration. A wide-ranging, family-friendly audience.</p>
+          </div>
+          <div style="background:var(--white);border:2px solid var(--sand);border-radius:16px;padding:24px;">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">Is this a charity event?</strong>
+            <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Yes. The Alderney Week Trust is a registered Guernsey charity (No. 335) and the entire week is organised by volunteers. Sponsorship directly supports the community.</p>
+          </div>
+          <div style="background:var(--white);border:2px solid var(--sand);border-radius:16px;padding:24px;">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">Can I sponsor a specific event?</strong>
+            <p style="font-size:0.88rem;color:var(--mid);line-height:1.6;">Absolutely — named event sponsorship is one of our most popular packages, giving your brand strong association with a beloved part of the week's programme.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /sponsor -->
+
+
+<!-- ==================== CONTACT ==================== -->
+<div id="page-contact" class="page">
+  <div class="contact-section">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow">Get In Touch</p>
+        <h1 class="section-title">Say Hello 👋</h1>
+        <p class="section-lead">Whether you have a question about visiting, want to volunteer, sponsor us, or just want to share your excitement — we'd love to hear from you.</p>
+        
+        <div style="margin-top:36px;">
+          <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px;">Find Us On Social Media</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/alderneyweek" target="_blank" class="social-link">📘 Facebook</a>
+            <a href="#" class="social-link">📸 Instagram</a>
+          </div>
+        </div>
+
+        <div style="margin-top:36px;background:rgba(255,255,255,0.07);border-radius:16px;padding:24px;">
+          <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">Charity Registration</p>
+          <p style="font-size:0.9rem;color:rgba(255,255,255,0.7);line-height:1.6;">The Alderney Week Trust is a registered charity under Guernsey Law — Charity No. 335. The entire festival is organised and delivered by volunteers.</p>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Your last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Enquiry Type</label>
+            <select>
+              <option>General Enquiry</option>
+              <option>Visiting / Accommodation</option>
+              <option>Volunteering</option>
+              <option>Sponsorship</option>
+              <option>Press & Media</option>
+              <option>Miss Alderney</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us what you'd like to know..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="submitForm()" style="width:100%;text-align:center;padding:16px;">Send Message</button>
+          <div class="form-success" id="formSuccess">✅ Thanks! We'll be in touch soon. See you in August!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Alderney Week</div>
+      <div style="font-family:var(--font-body);font-style:italic;color:rgba(255,255,255,0.4);font-size:0.9rem;margin-bottom:24px;">"Under The Spotlight" — 2nd–8th August 2026</div>
+      <div class="footer-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('events')">Events</a>
+        <a onclick="showPage('visit')">Visit</a>
+        <a onclick="showPage('miss')">Miss Alderney</a>
+        <a onclick="showPage('history')">History</a>
+        <a onclick="showPage('team')">Our Team</a>
+        <a onclick="showPage('news')">News</a>
+        <a onclick="showPage('sponsor')">Sponsor</a>
+        <a onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-charity">
+        <strong>Alderney Week Trust</strong> — Registered Guernsey Charity No. 335 · Run entirely by volunteers
+      </div>
+      <div class="footer-copy">© 2026 Alderney Week Trust. All rights reserved.</div>
+    </div>
+  </footer>
+</div><!-- /contact -->
+
+
+<script>
+  function showPage(id) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    
+    // Show selected page
+    document.getElementById('page-' + id).classList.add('active');
+    
+    // Update nav
+    const navItem = document.getElementById('nav-' + id);
+    if (navItem) navItem.classList.add('active');
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Close mobile menu
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  function showDay(day) {
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('day-' + day).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function submitForm() {
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 5000);
+  }
+
+  // Fade up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
